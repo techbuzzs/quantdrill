@@ -1,0 +1,21 @@
+{
+  "id": "69",
+  "slug": "quantdrill",
+  "name": "Quant & Mental Math Speed Drill",
+  "tagline": "60-second Zeta-Mac style arithmetic, percentages, expected value, and options mental-math speed drills.",
+  "category": "study",
+  "status": "incubating",
+  "hosting": "github-pages",
+  "primaryUrl": "https://quantdrill.004044.xyz",
+  "secondaryUrl": "https://quantdrill.004044.xyz",
+  "related": [
+    "63",
+    "68",
+    "02"
+  ],
+  "tags": [
+    "web",
+    "pwa",
+    "android"
+  ]
+}
