@@ -7,8 +7,9 @@ const rand=(n:number)=>Math.floor(Math.random()*n);
 function question(mode:string):Problem{
  const a=2+rand(20),b=2+rand(16),p=(1+rand(9))*10;
  const classic=[{text:a+" + "+b,answer:a+b,kind:"Addition"},{text:(a+b)+" − "+b,answer:a,kind:"Subtraction"},{text:a+" × "+b,answer:a*b,kind:"Multiplication"},{text:(a*b)+" ÷ "+b,answer:a,kind:"Division"},{text:p+"% of "+a*10,answer:p*a/10,kind:"Percentages"}];
- const finance=[{text:"EV: "+p+"% chance of +100, otherwise −100",answer:2*p-100,kind:"Expected value"},{text:"Implied probability (%) at decimal odds "+(1+2**(1+rand(2))),answer:0,kind:"Implied probability"},{text:"Long call break-even: strike "+a*10+", premium "+b,answer:a*10+b,kind:"Call break-even"},{text:"Full Kelly (%) at "+p+"% win probability and 1:1 odds",answer:2*p-100,kind:"Kelly fraction"}];
- finance[1]={text:"Implied probability (%) at decimal odds 4",answer:25,kind:"Implied probability"};
+ const finance=[{text:"EV: "+p+"% chance of +100, otherwise −100",answer:2*p-100,kind:"Expected value"},{text:"Implied probability (%)",answer:0,kind:"Implied probability"},{text:"Long call break-even: strike "+a*10+", premium "+b,answer:a*10+b,kind:"Call break-even"},{text:"Full Kelly (%) at "+p+"% win probability and 1:1 odds",answer:2*p-100,kind:"Kelly fraction"}];
+ const odds=[2,4,5,10][rand(4)];
+ finance[1]={text:"Implied probability (%) at decimal odds "+odds,answer:100/odds,kind:"Implied probability"};
  return mode==="Classic arithmetic"?classic[rand(classic.length)]:finance[rand(finance.length)];
 }
 type Rec={n:number;ms:number};
